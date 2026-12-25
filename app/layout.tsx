@@ -9,7 +9,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "AstraPay Naik Kelas — Modal Jalan untuk Usaha Mikro",
+  title: "AstraPay Naik Kelas | Modal Jalan untuk usaha mikro",
   description:
     "Prototype Tim Andalusia: jejak transaksi jadi AstraScore, membuka Modal Jalan yang dicicil otomatis sambil jualan.",
 };
