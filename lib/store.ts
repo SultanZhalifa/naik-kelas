@@ -28,7 +28,9 @@ function secret(): string | undefined {
   const s = process.env.STATE_SECRET;
   if (!s && !globalStore.__naikKelasWarned) {
     globalStore.__naikKelasWarned = true;
-    console.warn("[naik-kelas] STATE_SECRET belum di-set: snapshot state dari klien diterima tanpa verifikasi.");
+    console.warn(
+      "[naik-kelas] STATE_SECRET belum di-set. Di production, snapshot dari klien ditolak; di development diterima tanpa verifikasi."
+    );
   }
   return s || undefined;
 }
@@ -74,7 +76,9 @@ export function resolveState(clientSnapshot: AppState | undefined): AppState | u
   const stored = getSession(clientSnapshot.sessionId);
   if (stored) return stored;
   const key = secret();
-  if (key && !validSignature(clientSnapshot, key)) return undefined;
+  if (key) return validSignature(clientSnapshot, key) ? clientSnapshot : undefined;
+  // Tanpa kunci, skor dan saldo dari browser tidak bisa dibuktikan asli.
+  if (process.env.NODE_ENV === "production") return undefined;
   return clientSnapshot;
 }
 

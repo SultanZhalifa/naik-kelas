@@ -1,6 +1,6 @@
 # Kerangka Pitch Deck — AstraPay "Naik Kelas"
 
-**Tim Andalusia · Demo Day 6–17 Juli 2026 · kirim deck ke danny.maimun@astrapay.com paling lambat 5 Juli 2026 23.59 WIB (Guideline #6)**
+**Tim Andalusia · Demo Day 6–17 Juli 2026**
 
 Format: maksimal 10 menit presentasi + demo, 5 menit Q&A (Guideline #8).
 Alokasi waktu yang disarankan: 3 menit slide → 5,5 menit demo live → 1,5 menit penutup.

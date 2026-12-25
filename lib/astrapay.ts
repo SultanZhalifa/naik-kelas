@@ -47,9 +47,7 @@ export interface PaymentProvider {
 
 const TIMEOUT_MS = 5000;
 
-// ---------------------------------------------------------------------------
 // MockProvider — simulasi lokal yang deterministik dan instan
-// ---------------------------------------------------------------------------
 
 function crc16(payload: string): string {
   let crc = 0xffff;
@@ -97,9 +95,7 @@ export class MockProvider implements PaymentProvider {
   }
 }
 
-// ---------------------------------------------------------------------------
 // SandboxProvider — API AstraPay asli (aktif bila kredensial tersedia)
-// ---------------------------------------------------------------------------
 
 interface SandboxConfig {
   baseUrl: string;
@@ -195,9 +191,7 @@ export class SandboxProvider implements PaymentProvider {
   }
 }
 
-// ---------------------------------------------------------------------------
 // Provider terpilih + fallback otomatis
-// ---------------------------------------------------------------------------
 
 class FallbackProvider implements PaymentProvider {
   readonly name = "sandbox" as const;

@@ -4,7 +4,7 @@ import { resolveState, saveSession } from "@/lib/store";
 import type { AppState } from "@/lib/types";
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => ({}));
+  const body = (await request.json().catch(() => null)) ?? {};
   const state = resolveState(body.state as AppState | undefined);
   if (!state) {
     return Response.json({ error: "Sesi tidak ditemukan. Mulai ulang demo." }, { status: 400 });

@@ -7,7 +7,7 @@ import { PERSONAS } from "@/lib/personas";
 import type { PersonaId } from "@/lib/types";
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => ({}));
+  const body = (await request.json().catch(() => null)) ?? {};
   if (typeof body.sessionId === "string") deleteSession(body.sessionId);
 
   const personaId = body.personaId as PersonaId;

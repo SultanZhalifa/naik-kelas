@@ -27,4 +27,13 @@ describe("store — signed client snapshots", () => {
     deleteSession(unsigned.sessionId);
     expect(resolveState(unsigned)).toBeUndefined();
   });
+
+  it("rejects every client snapshot in production when no secret is configured", () => {
+    vi.stubEnv("STATE_SECRET", "");
+    const unsigned = saveSession(createSession("budi"));
+    deleteSession(unsigned.sessionId);
+    expect(resolveState(unsigned)).toBeDefined();
+    vi.stubEnv("NODE_ENV", "production");
+    expect(resolveState(unsigned)).toBeUndefined();
+  });
 });
